@@ -1,0 +1,288 @@
+#============================================================
+# Build by Terasic System Builder
+#============================================================
+
+set_global_assignment -name FAMILY "MAX 10 FPGA"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY "brick_breaker"
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 16.0.0
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "09:25:41 NOVEMBER 19,2026"
+set_global_assignment -name DEVICE_FILTER_PACKAGE FBGA
+set_global_assignment -name DEVICE_FILTER_PIN_COUNT 484
+set_global_assignment -name DEVICE_FILTER_SPEED_GRADE 7
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 16
+
+#============================================================
+# CLOCK
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+set_location_assignment PIN_P11 -to clk
+
+#============================================================
+# SEG7
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[10]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[11]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[12]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[13]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[14]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[15]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[16]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[17]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[18]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[19]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[20]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[21]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[22]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[23]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[24]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[25]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[26]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[27]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[28]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[29]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[30]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[31]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[32]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[33]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[34]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[35]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[36]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[37]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[38]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[39]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[40]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[41]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[42]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[43]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[44]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[45]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[46]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex[47]
+set_location_assignment PIN_C14 -to hex[0]
+set_location_assignment PIN_E15 -to hex[1]
+set_location_assignment PIN_C15 -to hex[2]
+set_location_assignment PIN_C16 -to hex[3]
+set_location_assignment PIN_E16 -to hex[4]
+set_location_assignment PIN_D17 -to hex[5]
+set_location_assignment PIN_C17 -to hex[6]
+set_location_assignment PIN_D15 -to hex[7]
+set_location_assignment PIN_C18 -to hex[8]
+set_location_assignment PIN_D18 -to hex[9]
+set_location_assignment PIN_E18 -to hex[10]
+set_location_assignment PIN_B16 -to hex[11]
+set_location_assignment PIN_A17 -to hex[12]
+set_location_assignment PIN_A18 -to hex[13]
+set_location_assignment PIN_B17 -to hex[14]
+set_location_assignment PIN_A16 -to hex[15]
+set_location_assignment PIN_B20 -to hex[16]
+set_location_assignment PIN_A20 -to hex[17]
+set_location_assignment PIN_B19 -to hex[18]
+set_location_assignment PIN_A21 -to hex[19]
+set_location_assignment PIN_B21 -to hex[20]
+set_location_assignment PIN_C22 -to hex[21]
+set_location_assignment PIN_B22 -to hex[22]
+set_location_assignment PIN_A19 -to hex[23]
+set_location_assignment PIN_F21 -to hex[24]
+set_location_assignment PIN_E22 -to hex[25]
+set_location_assignment PIN_E21 -to hex[26]
+set_location_assignment PIN_C19 -to hex[27]
+set_location_assignment PIN_C20 -to hex[28]
+set_location_assignment PIN_D19 -to hex[29]
+set_location_assignment PIN_E17 -to hex[30]
+set_location_assignment PIN_D22 -to hex[31]
+set_location_assignment PIN_F18 -to hex[32]
+set_location_assignment PIN_E20 -to hex[33]
+set_location_assignment PIN_E19 -to hex[34]
+set_location_assignment PIN_J18 -to hex[35]
+set_location_assignment PIN_H19 -to hex[36]
+set_location_assignment PIN_F19 -to hex[37]
+set_location_assignment PIN_F20 -to hex[38]
+set_location_assignment PIN_F17 -to hex[39]
+set_location_assignment PIN_J20 -to hex[40]
+set_location_assignment PIN_K20 -to hex[41]
+set_location_assignment PIN_L18 -to hex[42]
+set_location_assignment PIN_N18 -to hex[43]
+set_location_assignment PIN_M20 -to hex[44]
+set_location_assignment PIN_N19 -to hex[45]
+set_location_assignment PIN_N20 -to hex[46]
+set_location_assignment PIN_L19 -to hex[47]
+
+#============================================================
+# KEY
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to rst_l
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to ball_drop_l
+set_location_assignment PIN_B8 -to rst_l
+set_location_assignment PIN_A7 -to ball_drop_l
+
+#============================================================
+# LED
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to leds[9]
+set_location_assignment PIN_A8 -to leds[0]
+set_location_assignment PIN_A9 -to leds[1]
+set_location_assignment PIN_A10 -to leds[2]
+set_location_assignment PIN_B10 -to leds[3]
+set_location_assignment PIN_D13 -to leds[4]
+set_location_assignment PIN_C13 -to leds[5]
+set_location_assignment PIN_E14 -to leds[6]
+set_location_assignment PIN_D14 -to leds[7]
+set_location_assignment PIN_A11 -to leds[8]
+set_location_assignment PIN_B11 -to leds[9]
+
+#============================================================
+# switches
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to switches[9]
+set_location_assignment PIN_C10 -to switches[0]
+set_location_assignment PIN_C11 -to switches[1]
+set_location_assignment PIN_D12 -to switches[2]
+set_location_assignment PIN_C12 -to switches[3]
+set_location_assignment PIN_A12 -to switches[4]
+set_location_assignment PIN_B12 -to switches[5]
+set_location_assignment PIN_A13 -to switches[6]
+set_location_assignment PIN_A14 -to switches[7]
+set_location_assignment PIN_B14 -to switches[8]
+set_location_assignment PIN_F15 -to switches[9]
+
+#============================================================
+# VGA
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_B[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_G[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_HS
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_R[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to VGA_VS
+set_location_assignment PIN_P1 -to VGA_B[0]
+set_location_assignment PIN_T1 -to VGA_B[1]
+set_location_assignment PIN_P4 -to VGA_B[2]
+set_location_assignment PIN_N2 -to VGA_B[3]
+set_location_assignment PIN_W1 -to VGA_G[0]
+set_location_assignment PIN_T2 -to VGA_G[1]
+set_location_assignment PIN_R2 -to VGA_G[2]
+set_location_assignment PIN_R1 -to VGA_G[3]
+set_location_assignment PIN_N3 -to VGA_HS
+set_location_assignment PIN_AA1 -to VGA_R[0]
+set_location_assignment PIN_V1 -to VGA_R[1]
+set_location_assignment PIN_Y2 -to VGA_R[2]
+set_location_assignment PIN_Y1 -to VGA_R[3]
+set_location_assignment PIN_N1 -to VGA_VS
+
+#============================================================
+# Accelerometer
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_CS_N
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_INT[1]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_INT[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_SCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_SDI
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to GSENSOR_SDO
+set_location_assignment PIN_AB16 -to GSENSOR_CS_N
+# set_location_assignment PIN_Y14 -to GSENSOR_INT[1]
+# set_location_assignment PIN_Y13 -to GSENSOR_INT[2]
+set_location_assignment PIN_AB15 -to GSENSOR_SCLK
+set_location_assignment PIN_V11 -to GSENSOR_SDI
+set_location_assignment PIN_V12 -to GSENSOR_SDO
+
+#============================================================
+# Arduino
+#============================================================
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to buzzer
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[1]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[2]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[3]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[4]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[5]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[6]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[7]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[8]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[9]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[10]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[11]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[12]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[13]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[14]
+# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[15]
+# set_instance_assignment -name IO_STANDARD "3.3 V Schmitt Trigger" -to ARDUINO_RESET_N
+set_location_assignment PIN_AB5 -to buzzer
+# set_location_assignment PIN_AB6 -to ARDUINO_IO[1]
+# set_location_assignment PIN_AB7 -to ARDUINO_IO[2]
+# set_location_assignment PIN_AB8 -to ARDUINO_IO[3]
+# set_location_assignment PIN_AB9 -to ARDUINO_IO[4]
+# set_location_assignment PIN_Y10 -to ARDUINO_IO[5]
+# set_location_assignment PIN_AA11 -to ARDUINO_IO[6]
+# set_location_assignment PIN_AA12 -to ARDUINO_IO[7]
+# set_location_assignment PIN_AB17 -to ARDUINO_IO[8]
+# set_location_assignment PIN_AA17 -to ARDUINO_IO[9]
+# set_location_assignment PIN_AB19 -to ARDUINO_IO[10]
+# set_location_assignment PIN_AA19 -to ARDUINO_IO[11]
+# set_location_assignment PIN_Y19 -to ARDUINO_IO[12]
+# set_location_assignment PIN_AB20 -to ARDUINO_IO[13]
+# set_location_assignment PIN_AB21 -to ARDUINO_IO[14]
+# set_location_assignment PIN_AA20 -to ARDUINO_IO[15]
+# set_location_assignment PIN_F16 -to ARDUINO_RESET_N
+
+#============================================================
+# End of pin assignments by Terasic System Builder
+#============================================================
+
+
+set_global_assignment -name SOURCE_FILE pll.cmp
+set_global_assignment -name QIP_FILE pll.qip
+set_global_assignment -name VHDL_FILE counter.vhd
+set_global_assignment -name VHDL_FILE brick_breaker.vhd
+set_global_assignment -name VHDL_FILE pll.vhd
+set_global_assignment -name VHDL_FILE stopwatch.vhd
+set_global_assignment -name VHDL_FILE vga_timing.vhd
+set_global_assignment -name VHDL_FILE all_bricks.vhd
+set_global_assignment -name VHDL_FILE brick.vhd
+set_global_assignment -name SDC_FILE brick_breaker.sdc
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+set_global_assignment -name VHDL_SHOW_LMF_MAPPING_MESSAGES OFF
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

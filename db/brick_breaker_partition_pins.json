@@ -1,0 +1,185 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "hex[16]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[17]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[18]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[19]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[20]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[21]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[22]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[24]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[25]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[26]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[27]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[28]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[29]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[30]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[32]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[33]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[34]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[35]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[36]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[37]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[38]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[40]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[41]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[42]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[43]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[44]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[45]",
+					"strict" : false
+				},
+				{
+					"name" : "hex[46]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[0]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[1]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[2]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_R[3]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_G[0]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_G[1]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_G[2]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_G[3]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_B[0]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_B[1]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_B[2]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_B[3]",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_HS",
+					"strict" : false
+				},
+				{
+					"name" : "VGA_VS",
+					"strict" : false
+				},
+				{
+					"name" : "ball_drop_l",
+					"strict" : false
+				},
+				{
+					"name" : "rst_l",
+					"strict" : false
+				}
+			]
+		}
+	]
+}
