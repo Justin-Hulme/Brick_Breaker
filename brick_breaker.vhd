@@ -12,9 +12,9 @@ entity brick_breaker is
         VGA_G : out std_logic_vector(3 downto 0);
         VGA_B : out std_logic_vector(3 downto 0);
         VGA_HS : out std_logic;
-        VGA_VS : out std_logic
+        VGA_VS : out std_logic;
 --        leds      : out unsigned(9 downto 0);
---        switches  : in  unsigned(9 downto 0);
+       switches  : in  unsigned(9 downto 0)
 --        GSENSOR_CS_N : out std_logic;
 --        GSENSOR_SCLK : out std_logic;
 --        GSENSOR_SDI  : in std_logic;
@@ -83,6 +83,16 @@ architecture top of brick_breaker is
         ) ;
     end component all_bricks ;
 
+    component paddle is
+        port (
+            clk : std_logic;
+            center_x_pos : unsigned(9 downto 0);
+            x_in : in unsigned(10 downto 0);
+            y_in : in unsigned(10 downto 0);
+            is_paddle : out std_logic
+        ) ;
+    end component paddle ;
+
     signal clk_25 : std_logic;
     signal locked : std_logic;
 
@@ -105,7 +115,12 @@ architecture top of brick_breaker is
     
     signal is_brick : std_logic;
     signal is_mortar : std_logic;
+    signal is_paddle : std_logic;
+
+    signal paddle_pos : unsigned(9 downto 0);
 begin
+
+    paddle_pos <= switches;
 
     u_pll : pll
 		port map(
@@ -172,20 +187,35 @@ begin
             is_mortar => is_mortar 
         ) ;
 
+    u_paddle: paddle
+        port map(
+            clk => clk,
+            center_x_pos => paddle_pos,
+            x_in => x,
+            y_in => y,
+            is_paddle => is_paddle
+        ) ;
+
     process (is_brick, is_mortar, active_region)
     begin
-        if (is_brick = '1') then
-            pixel_r_reg <= X"B";
-            pixel_g_reg <= X"5";
-            pixel_b_reg <= X"4";
-        elsif (is_mortar = '1') then
-            pixel_r_reg <= X"F";
-            pixel_g_reg <= X"F";
-            pixel_b_reg <= X"F";
-        elsif (active_region) then
-            pixel_r_reg <= X"0";
-            pixel_g_reg <= X"0";
-            pixel_b_reg <= X"0";
+        if active_region = '1' then
+            if is_brick = '1' then
+                pixel_r_reg <= X"B";
+                pixel_g_reg <= X"5";
+                pixel_b_reg <= X"4";
+            elsif is_mortar = '1' then
+                pixel_r_reg <= X"F";
+                pixel_g_reg <= X"F";
+                pixel_b_reg <= X"F";
+            elsif is_paddle = '1' then
+                pixel_r_reg <= X"B";
+                pixel_g_reg <= X"8";
+                pixel_b_reg <= X"5";
+            else 
+                pixel_r_reg <= X"0";
+                pixel_g_reg <= X"0";
+                pixel_b_reg <= X"0";
+            end if;
         else 
             pixel_r_reg <= X"0";
             pixel_g_reg <= X"0";

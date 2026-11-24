@@ -11,3 +11,13 @@
 *.qws
 *.sld
 *.sof
+*.cdb
+*.qmsg
+*.rdb
+*.tdb
+*.ddb
+*.tmw_info
+*.vpr.ammdb
+*.json*
+*db/
+greybox_tmp/
