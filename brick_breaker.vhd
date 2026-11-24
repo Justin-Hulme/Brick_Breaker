@@ -14,11 +14,11 @@ entity brick_breaker is
         VGA_HS : out std_logic;
         VGA_VS : out std_logic;
 --        leds      : out unsigned(9 downto 0);
-       switches  : in  unsigned(9 downto 0)
---        GSENSOR_CS_N : out std_logic;
---        GSENSOR_SCLK : out std_logic;
---        GSENSOR_SDI  : in std_logic;
---        GSENSOR_SDO  : out std_logic
+       switches  : in  unsigned(9 downto 0);
+       GSENSOR_CS_N : out std_logic;
+       GSENSOR_SCLK : out std_logic;
+       GSENSOR_SDI  : out std_logic;
+       GSENSOR_SDO  : in std_logic
     );
 end entity brick_breaker;
 
@@ -93,6 +93,19 @@ architecture top of brick_breaker is
         ) ;
     end component paddle ;
 
+    component accelerometer is
+        port (
+            clk : in std_logic;
+            rst_l : in std_logic;
+            frame_done : in std_logic;
+            GSENSOR_CS_N : out std_logic;
+            GSENSOR_SCLK : out std_logic;
+            GSENSOR_SDI  : out std_logic;
+            GSENSOR_SDO  : in std_logic;
+            paddle_pos : out unsigned(9 downto 0)
+        );
+    end component accelerometer ;
+
     signal clk_25 : std_logic;
     signal locked : std_logic;
 
@@ -118,9 +131,15 @@ architecture top of brick_breaker is
     signal is_paddle : std_logic;
 
     signal paddle_pos : unsigned(9 downto 0);
+
+    signal seg_val : unsigned(23 downto 0);
+    -- signal accel_val : unsigned(15 downto 0);
 begin
 
-    paddle_pos <= switches;
+    -- paddle_pos <= switches;
+
+    seg_val(9 downto 0) <= paddle_pos;
+    seg_val(23 downto 10) <= (others => '0');
 
     u_pll : pll
 		port map(
@@ -143,60 +162,67 @@ begin
     
     count_enable_vec(0) <= not ball_drop_l;
 
-    score_gen : for i in 2 to 5 generate
-        u_counter_inst : counter
-            generic map (
-                COUNT_TO => 10
-            )
-            port map (
-                clk => clk_25,
-                rst_l => locked,  
-                count_en => count_enable_vec(i - 2),		-- incoming to count module
-                count_hit => count_enable_vec(i - 1),		-- outgoing from count module
-                count => count_array(i-2)
-            );
+    -- score_gen : for i in 2 to 5 generate
+    --     u_counter_inst : counter
+    --         generic map (
+    --             COUNT_TO => 10
+    --         )
+    --         port map (
+    --             clk => clk_25,
+    --             rst_l => locked,  
+    --             count_en => count_enable_vec(i - 2),		-- incoming to count module
+    --             count_hit => count_enable_vec(i - 1),		-- outgoing from count module
+    --             count => count_array(i-2)
+    --         );
 
-        u_inst : segment_decoder
+    --     u_inst : segment_decoder
+    --         port map (
+    --             num_in => count_array(i-2),
+    --             decimal_in => '0',
+    --             seg_out => hex(((8*i)+7) downto (8*i))
+    --         );
+    -- end generate score_gen;
+
+    -- zero_hex_gen : for i in 0 to 1 generate
+    --     u_inst : segment_decoder
+    --         port map (
+    --             num_in => 0,
+    --             decimal_in => '0',
+    --             seg_out => hex(((8*i)+7) downto (8*i))
+    --         );
+    -- end generate zero_hex_gen;
+
+    decoder_gen : for i in 0 to 5 generate
+        u_inst : entity work.segment_decoder
             port map (
-                num_in => count_array(i-2),
+                num_in => to_integer(seg_val((4*i)+3 downto 4*i)),
                 decimal_in => '0',
                 seg_out => hex(((8*i)+7) downto (8*i))
             );
-    end generate score_gen;
-
-    zero_hex_gen : for i in 0 to 1 generate
-        u_inst : segment_decoder
-            port map (
-                num_in => 0,
-                decimal_in => '0',
-                seg_out => hex(((8*i)+7) downto (8*i))
-            );
-    end generate zero_hex_gen;
-
-    u_all_bricks : all_bricks
-        port map (
-            clk => clk_25,
-            reset_l => locked,
-            x_in => x,
-            y_in => y,
-            active_region => active_region,
-            frame_done => frame_done,
-            -- hit_vertical => ,
-            -- hit_horizontal => ,
-            is_brick => is_brick,
-            is_mortar => is_mortar 
-        ) ;
+    end generate;
 
     u_paddle: paddle
         port map(
-            clk => clk,
+            clk => clk_25,
             center_x_pos => paddle_pos,
             x_in => x,
             y_in => y,
             is_paddle => is_paddle
         ) ;
 
-    process (is_brick, is_mortar, active_region)
+    u_accelerometer: accelerometer
+        port map(
+            clk => clk_25,
+            rst_l => locked,
+            frame_done => frame_done,
+            GSENSOR_CS_N => GSENSOR_CS_N,
+            GSENSOR_SCLK => GSENSOR_SCLK,
+            GSENSOR_SDI => GSENSOR_SDI,
+            GSENSOR_SDO => GSENSOR_SDO,
+            paddle_pos => paddle_pos
+        );
+
+    process (is_brick, is_mortar, is_paddle, active_region)
     begin
         if active_region = '1' then
             if is_brick = '1' then
@@ -233,4 +259,18 @@ begin
             VGA_VS <= vsync_reg;
         end if;
     end process;
-end top ;
+
+    u_all_bricks : all_bricks
+        port map (
+            clk => clk_25,
+            reset_l => locked,
+            x_in => x,
+            y_in => y,
+            active_region => active_region,
+            frame_done => frame_done,
+            -- hit_vertical => ,
+            -- hit_horizontal => ,
+            is_brick => is_brick,
+            is_mortar => is_mortar 
+        ) ;
+end architecture top ;
