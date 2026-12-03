@@ -13,12 +13,12 @@ entity brick_breaker is
         VGA_B : out std_logic_vector(3 downto 0);
         VGA_HS : out std_logic;
         VGA_VS : out std_logic;
---        leds      : out unsigned(9 downto 0);
-       switches  : in  unsigned(9 downto 0);
-       GSENSOR_CS_N : out std_logic;
-       GSENSOR_SCLK : out std_logic;
-       GSENSOR_SDI  : out std_logic;
-       GSENSOR_SDO  : in std_logic
+        leds      : out std_logic_vector(9 downto 0);
+        switches  : in  std_logic_vector(9 downto 0);
+        GSENSOR_CS_N : out std_logic;
+        GSENSOR_SCLK : out std_logic;
+        GSENSOR_SDI  : out std_logic;
+        GSENSOR_SDO  : in std_logic
     );
 end entity brick_breaker;
 
@@ -85,11 +85,15 @@ architecture top of brick_breaker is
 
     component paddle is
         port (
-            clk : std_logic;
-            center_x_pos : unsigned(9 downto 0);
+            clk : in std_logic;
+            active_region : in std_logic;
+            center_x_pos : in unsigned(9 downto 0);
             x_in : in unsigned(10 downto 0);
             y_in : in unsigned(10 downto 0);
-            is_paddle : out std_logic
+            ball_pos_x : in unsigned(10 downto 0);
+            ball_pos_y : in unsigned(10 downto 0);
+            is_paddle : out std_logic;
+            paddle_hit_region : out std_logic_vector(4 downto 0)
         ) ;
     end component paddle ;
 
@@ -105,6 +109,25 @@ architecture top of brick_breaker is
             paddle_pos : out unsigned(9 downto 0)
         );
     end component accelerometer ;
+
+    component ball is
+        port (
+            clk_25 : in std_logic;
+            rst_l : in std_logic;
+            active_region : in std_logic;
+            frame_done : in std_logic;
+            request_ball : in std_logic;
+            x_in : in unsigned(10 downto 0);
+            y_in : in unsigned(10 downto 0);
+            vert_hit : in std_logic;
+            horz_hit : in std_logic;
+            paddle_hit_region : in std_logic_vector(4 downto 0);
+            ball_pos_x : out unsigned(10 downto 0);
+            ball_pos_y : out unsigned(10 downto 0);
+            is_ball : out std_logic;
+            balls_remaining : out std_logic_vector(4 downto 0)
+        );
+    end component ball ;
 
     signal clk_25 : std_logic;
     signal locked : std_logic;
@@ -134,8 +157,15 @@ architecture top of brick_breaker is
 
     signal seg_val : unsigned(23 downto 0);
     -- signal accel_val : unsigned(15 downto 0);
-begin
 
+    signal paddle_hit_region : std_logic_vector(4 downto 0);
+    signal ball_pos_x : unsigned(10 downto 0);
+    signal ball_pos_y : unsigned(10 downto 0);
+    signal is_ball : std_logic;
+    signal balls_remaining : std_logic_vector(4 downto 0);
+begin
+    leds(4 downto 0) <= balls_remaining;
+    leds(9 downto 5) <= (others => '0');
     -- paddle_pos <= switches;
 
     seg_val(9 downto 0) <= paddle_pos;
@@ -204,10 +234,14 @@ begin
     u_paddle: paddle
         port map(
             clk => clk_25,
+            active_region => active_region,
             center_x_pos => paddle_pos,
             x_in => x,
             y_in => y,
-            is_paddle => is_paddle
+            ball_pos_x => ball_pos_x,
+            ball_pos_y => ball_pos_y,
+            is_paddle => is_paddle,
+            paddle_hit_region => paddle_hit_region
         ) ;
 
     u_accelerometer: accelerometer
@@ -220,6 +254,24 @@ begin
             GSENSOR_SDI => GSENSOR_SDI,
             GSENSOR_SDO => GSENSOR_SDO,
             paddle_pos => paddle_pos
+        );
+
+    u_ball: ball
+        port map (
+            clk_25 => clk_25,
+            rst_l => locked,
+            active_region => active_region,
+            frame_done => frame_done,
+            request_ball => not ball_drop_l,
+            x_in => x,
+            y_in => y,
+            vert_hit => '0', -- TODO when bricks are done
+            horz_hit => '0', -- TODO when bricks are done
+            paddle_hit_region => paddle_hit_region,
+            ball_pos_x => ball_pos_x,
+            ball_pos_y => ball_pos_y,
+            is_ball => is_ball,
+            balls_remaining => balls_remaining
         );
 
     process (is_brick, is_mortar, is_paddle, active_region)
@@ -237,6 +289,10 @@ begin
                 pixel_r_reg <= X"B";
                 pixel_g_reg <= X"8";
                 pixel_b_reg <= X"5";
+            elsif is_ball = '1' then
+                pixel_r_reg <= X"F";
+                pixel_g_reg <= X"F";
+                pixel_b_reg <= X"F";
             else 
                 pixel_r_reg <= X"0";
                 pixel_g_reg <= X"0";
