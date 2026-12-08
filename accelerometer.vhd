@@ -62,18 +62,39 @@ architecture arch of accelerometer is
 	signal tx_ready : std_logic;
 
     signal full_value : std_logic_vector(15 downto 0);
+    signal averaged_full_value : signed(15 downto 0);
     signal processed_full_value : signed(15 downto 0);
+
+    type sample_array is array (0 to 7) of signed(15 downto 0);
+    signal full_value_samples : sample_array := (others => (others => '0'));
+
+    signal value_finished : std_logic := '0';
 begin
-    processed_full_value <= -signed(full_value(14 downto 0) & '0') + 320;
+    processed_full_value <= -signed(averaged_full_value(14 downto 0) & '0') + 320; -- multiply by two and set 0 to the center of the screen
+
+    process (full_value_samples)
+        variable sum : signed(18 downto 0) := (others => '0');
+    begin
+        sum := (others => '0');
+
+        for i in 0 to 7 loop
+            sum := sum + resize(full_value_samples(i), 19); -- add them all together
+        end loop;
+
+        averaged_full_value <= sum(18 downto 3); -- divide by 8
+    end process;
 
     process (processed_full_value)
+        variable converted_value : signed(15 downto 0);
     begin
-        if processed_full_value <= 20 then
-            paddle_pos <= "0000010100";
-        elsif processed_full_value >= 620 then
-            paddle_pos <= "1001101100";
+        converted_value := processed_full_value(15 downto 2) & "00";
+        --converted_value := processed_full_value;
+        if converted_value <= 20 then
+            paddle_pos <= "0000010100"; -- 20
+        elsif converted_value >= 620 then
+            paddle_pos <= "1001101100"; -- 620
         else
-            paddle_pos <= unsigned(processed_full_value(9 downto 4) & "0000");
+            paddle_pos <= unsigned(converted_value(9 downto 0));
         end if;
     end process;
 
@@ -112,13 +133,22 @@ begin
         if rising_edge(clk) then
             if rst_l = '0' then
                 full_value <= (others => '0');
+                full_value_samples <= (others => (others => '0'));
+                value_finished <= '0';
             else 
                 if rx_dv = '1' then
                     if current_state = WAIT_DATAX_BYTE_2 then
                         full_value(7 downto 0) <= rx_byte;
                     elsif current_state = WAIT_DATAX_BYTE_3 then
                         full_value(15 downto 8) <= rx_byte;
+                        value_finished <= '1';
                     end if;
+                end if;
+
+                if value_finished = '1' then
+                    value_finished <= '0';
+                    full_value_samples(1 to 7) <= full_value_samples(0 to 6);
+                    full_value_samples(0) <= signed(full_value);
                 end if;
             end if;
         end if;

@@ -18,7 +18,10 @@ entity brick_breaker is
         GSENSOR_CS_N : out std_logic;
         GSENSOR_SCLK : out std_logic;
         GSENSOR_SDI  : out std_logic;
-        GSENSOR_SDO  : in std_logic
+        GSENSOR_SDO  : in std_logic;
+        bck          : out std_logic;
+        lck          : out std_logic;
+        dout         : out std_logic
     );
 end entity brick_breaker;
 
@@ -74,10 +77,12 @@ architecture top of brick_breaker is
             reset_l : in std_logic;
             x_in : in unsigned(10 downto 0);
             y_in : in unsigned(10 downto 0);
+            ball_pos_x : in unsigned(10 downto 0);
+            ball_pos_y : in unsigned(10 downto 0);
             active_region : in std_logic;
             frame_done : in std_logic;
-            -- hit_vertical : out std_logic;
-            -- hit_horizontal : out std_logic;
+            hit_vertical : out std_logic;
+            hit_horizontal : out std_logic;
             is_brick : out std_logic;
             is_mortar : out std_logic
         ) ;
@@ -119,8 +124,8 @@ architecture top of brick_breaker is
             request_ball : in std_logic;
             x_in : in unsigned(10 downto 0);
             y_in : in unsigned(10 downto 0);
-            vert_hit : in std_logic;
-            horz_hit : in std_logic;
+            hit_vertical : in std_logic;
+            hit_horizontal : in std_logic;
             paddle_hit_region : in std_logic_vector(4 downto 0);
             ball_pos_x : out unsigned(10 downto 0);
             ball_pos_y : out unsigned(10 downto 0);
@@ -128,6 +133,56 @@ architecture top of brick_breaker is
             balls_remaining : out std_logic_vector(4 downto 0)
         );
     end component ball ;
+
+    component clk_en_gen is
+        port (
+            clk        : in  std_logic;
+            rst_l      : in  std_logic;
+            i2s_clk_en : out std_logic;
+            apu_clk_en : out std_logic
+        );
+    end component clk_en_gen;
+
+    component i2s_driver is
+        port (
+            clk    : in  std_logic;
+            rst_l  : in  std_logic;
+            clk_en : in  std_logic;
+            sample : in  std_logic_vector(15 downto 0);
+            bck    : out std_logic;
+            lck    : out std_logic;
+            dout   : out std_logic
+        );
+    end component i2s_driver;
+
+    component loader is
+        port (
+            clk      : in  std_logic;
+            rst_l    : in  std_logic;
+            addr_out : out unsigned(4 downto 0);
+            data_out : out std_logic_vector(7 downto 0);
+            wr_en    : out std_logic
+        );
+    end component loader;
+
+    component nes_apu is
+        port (
+            clk            : in  std_logic;
+            rst_l          : in  std_logic;
+            nes_cpu_clk_en : in  std_logic;
+            addr_in        : in  unsigned(4 downto 0);
+            data_in        : in  std_logic_vector(7 downto 0);
+            wr_en          : in  std_logic;
+            pulse1_sw      : in  std_logic;
+            pulse2_sw      : in  std_logic;
+            triangle_sw    : in  std_logic;
+            noise_sw       : in  std_logic;
+            music_vol      : in  unsigned(2 downto 0);
+            sfx_vol        : in  unsigned(2 downto 0);
+            sfx_in         : in  signed(15 downto 0);
+            sample_out     : out signed(15 downto 0)
+        );
+    end component nes_apu;
 
     signal clk_25 : std_logic;
     signal locked : std_logic;
@@ -163,6 +218,17 @@ architecture top of brick_breaker is
     signal ball_pos_y : unsigned(10 downto 0);
     signal is_ball : std_logic;
     signal balls_remaining : std_logic_vector(4 downto 0);
+
+    signal hit_vertical : std_logic;
+    signal hit_horizontal : std_logic;
+
+    signal i2s_clk_en     : std_logic;
+    signal nes_cpu_clk_en : std_logic;
+    signal apu_sample     : signed(15 downto 0);
+    signal i2s_sample     : std_logic_vector(15 downto 0);
+    signal apu_addr       : unsigned(4 downto 0);
+    signal apu_data       : std_logic_vector(7 downto 0);
+    signal apu_wr_en      : std_logic;
 begin
     leds(4 downto 0) <= balls_remaining;
     leds(9 downto 5) <= (others => '0');
@@ -265,8 +331,8 @@ begin
             request_ball => not ball_drop_l,
             x_in => x,
             y_in => y,
-            vert_hit => '0', -- TODO when bricks are done
-            horz_hit => '0', -- TODO when bricks are done
+            hit_vertical => hit_vertical,
+            hit_horizontal => hit_horizontal,
             paddle_hit_region => paddle_hit_region,
             ball_pos_x => ball_pos_x,
             ball_pos_y => ball_pos_y,
@@ -322,11 +388,62 @@ begin
             reset_l => locked,
             x_in => x,
             y_in => y,
+            ball_pos_x => ball_pos_x,
+            ball_pos_y => ball_pos_y,
             active_region => active_region,
             frame_done => frame_done,
-            -- hit_vertical => ,
-            -- hit_horizontal => ,
+            hit_vertical => hit_vertical,
+            hit_horizontal => hit_horizontal,
             is_brick => is_brick,
             is_mortar => is_mortar 
         ) ;
+
+    i2s_sample <= std_logic_vector(apu_sample);
+
+    u_clk_en : clk_en_gen
+        port map (
+            clk        => clk_25,
+            rst_l      => locked,
+            i2s_clk_en => i2s_clk_en,
+            apu_clk_en => nes_cpu_clk_en
+        );
+
+    u_i2s_driver : i2s_driver
+        port map (
+            clk    => clk_25,
+            rst_l  => locked,
+            clk_en => i2s_clk_en,
+            sample => i2s_sample,
+            bck    => bck,
+            lck    => lck,
+            dout   => dout
+        );
+
+    u_loader : loader
+        port map (
+            clk      => clk_25,
+            rst_l    => locked,
+            addr_out => apu_addr,
+            data_out => apu_data,
+            wr_en    => apu_wr_en
+        );
+
+    u_nes_apu : nes_apu
+        port map (
+            clk            => clk_25,
+            rst_l          => locked,
+            nes_cpu_clk_en => nes_cpu_clk_en,
+            addr_in        => apu_addr,
+            data_in        => apu_data,
+            wr_en          => apu_wr_en,
+            pulse1_sw      => switches(6),
+            pulse2_sw      => switches(7),
+            triangle_sw    => switches(8),
+            noise_sw       => switches(9),
+            music_vol      => unsigned(switches(2 downto 0)),
+            -- TODO: wire sfx_vol (e.g., switches(5 downto 3)) and sfx_in when SFX are implemented
+            sfx_vol        => (others => '0'),
+            sfx_in         => (others => '0'),
+            sample_out     => apu_sample
+        );
 end architecture top ;

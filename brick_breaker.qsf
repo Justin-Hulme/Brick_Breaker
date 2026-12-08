@@ -226,9 +226,9 @@ set_location_assignment PIN_V12 -to GSENSOR_SDO
 #============================================================
 # Arduino
 #============================================================
-set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to buzzer
-# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[1]
-# set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bck
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to dout
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to lck
 # set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[3]
 # set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[4]
 # set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[5]
@@ -243,9 +243,9 @@ set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to buzzer
 # set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[14]
 # set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ARDUINO_IO[15]
 # set_instance_assignment -name IO_STANDARD "3.3 V Schmitt Trigger" -to ARDUINO_RESET_N
-set_location_assignment PIN_AB5 -to buzzer
-# set_location_assignment PIN_AB6 -to ARDUINO_IO[1]
-# set_location_assignment PIN_AB7 -to ARDUINO_IO[2]
+set_location_assignment PIN_AB5 -to bck
+set_location_assignment PIN_AB6 -to dout
+set_location_assignment PIN_AB7 -to lck
 # set_location_assignment PIN_AB8 -to ARDUINO_IO[3]
 # set_location_assignment PIN_AB9 -to ARDUINO_IO[4]
 # set_location_assignment PIN_Y10 -to ARDUINO_IO[5]
@@ -289,6 +289,19 @@ set_global_assignment -name VHDL_FILE accelerometer.vhd
 set_global_assignment -name VHDL_FILE spi_master.vhd
 set_global_assignment -name VHDL_FILE spi_master_single_cs.vhd
 set_global_assignment -name VHDL_FILE segment_decoder.vhd
+set_global_assignment -name VHDL_FILE ball.vhd
 set_global_assignment -name SDC_FILE brick_breaker.sdc
-set_global_assignment -name QIP_FILE apu_rom.qip
+set_global_assignment -name SEARCH_PATH nes_apu
+set_global_assignment -name MIF_FILE nes_apu/Another_Winter_4chan.mif
+set_global_assignment -name QIP_FILE nes_apu/apu_rom.qip
+set_global_assignment -name VHDL_FILE nes_apu/nes_apu.vhd
+set_global_assignment -name VHDL_FILE nes_apu/clk_en_gen.vhd
+set_global_assignment -name VHDL_FILE nes_apu/i2s_driver.vhd
+set_global_assignment -name VHDL_FILE nes_apu/loader.vhd
+set_global_assignment -name VHDL_FILE nes_apu/frame_counter.vhd
+set_global_assignment -name VHDL_FILE nes_apu/pulse.vhd
+set_global_assignment -name VHDL_FILE nes_apu/triangle.vhd
+set_global_assignment -name VHDL_FILE nes_apu/noise.vhd
+set_global_assignment -name VHDL_FILE nes_apu/mixer.vhd
+set_global_assignment -name INTERNAL_FLASH_UPDATE_MODE "SINGLE IMAGE WITH ERAM"
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

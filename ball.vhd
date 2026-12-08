@@ -11,8 +11,8 @@ entity ball is
         request_ball : in std_logic;
         x_in : in unsigned(10 downto 0);
         y_in : in unsigned(10 downto 0);
-        vert_hit : in std_logic;
-        horz_hit : in std_logic;
+        hit_vertical : in std_logic;
+        hit_horizontal : in std_logic;
         paddle_hit_region : in std_logic_vector(4 downto 0);
         ball_pos_x : out unsigned(10 downto 0);
         ball_pos_y : out unsigned(10 downto 0);
@@ -121,11 +121,11 @@ begin
                     velocity_y <= paddle_10000_y;
                 end if;
 
-                if horz_hit = '1' then
+                if hit_horizontal = '1' then
                     velocity_y <= -velocity_y;
                 end if;
 
-                if vert_hit = '1' then
+                if hit_vertical = '1' then
                     velocity_x <= -velocity_x;
                 end if;
 
