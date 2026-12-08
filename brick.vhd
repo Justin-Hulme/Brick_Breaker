@@ -42,7 +42,11 @@ architecture fsm of brick is
     signal signed_ball_pos_y : signed(11 downto 0);
     signal signed_last_ball_pos_x : signed(11 downto 0);
     signal signed_last_ball_pos_y : signed(11 downto 0);
+
+    signal is_brick_internal : std_logic;
 begin
+
+    is_brick_internal <= is_brick;
 
     signed_ball_pos_x <= signed('0' & ball_pos_x);
     signed_ball_pos_y <= signed('0' & ball_pos_y);
@@ -52,18 +56,18 @@ begin
     is_brick <= '1' when (
         (active_region = '1') and 
         (x_in >= x_pos) and 
-        (x_in < x_pos + brick_width) and
+        (x_in <= x_pos + brick_width) and
         (y_in >= y_pos) and
-        (y_in < y_pos + brick_height)
+        (y_in <= y_pos + brick_height)
         and brick_gone = '0' and blank_brick = '0'
     ) else '0';
 
     is_mortar <= '1' when (
-        (active_region = '1') and 
+        is_brick_internal = '1' and 
         (y_in < 239) and ( -- to prevent drawing mortar on the bottom row
             (x_in = x_pos + brick_width) or -- you still need to make sure that it is within the bounds of the brick
             (y_in = y_pos + brick_height)
-        ) and brick_gone = '0' and blank_brick = '0'
+        )
     ) else '0';
 
     process(clk, reset_l)
@@ -78,7 +82,7 @@ begin
                 hit_horizontal <= '0';
             end if;
 
-            if brick_gone = '0'  and blank_brick = '0' then
+            if brick_gone = '0' and blank_brick = '0' then
                 -- if the brick has been hit
                 if signed_ball_pos_x >= hit_box_x_left and signed_ball_pos_x < hit_box_x_right and
                 signed_ball_pos_y >= hit_box_y_top and signed_ball_pos_y < hit_box_y_bottom then
@@ -93,6 +97,8 @@ begin
                         hit_horizontal <= '1';
                     end if;
                 end if;
+            -- else
+            --     brick_gone <= '1';
             end if;
         end if;
     end process;
