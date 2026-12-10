@@ -147,6 +147,7 @@ begin
                     when "01" => next_note_freq_counter_count_to <= E4;
                     when "10" => next_note_freq_counter_count_to <= A3;
                     when "11" => next_note_freq_counter_count_to <= E3;
+                    when others => next_note_freq_counter_count_to <= C4;
                 end case;
             else 
                 next_state <= IDLE;
@@ -177,6 +178,7 @@ begin
                     when "01" => next_note_freq_counter_count_to <= E4;
                     when "10" => next_note_freq_counter_count_to <= A3;
                     when "11" => next_note_freq_counter_count_to <= E3;
+                    when others => next_note_freq_counter_count_to <= C4;
                 end case;
             elsif note_length_counter_count_hit = '1' then
                 next_state <= SECOND_NOTE;
@@ -201,6 +203,7 @@ begin
                     when "11" => 
                         next_note_freq_counter_count_to <= B2;
                         next_note_freq_counter_clear <= '1';
+                    when others => next_note_freq_counter_count_to <= C4;
                 end case;
             else 
                 next_state <= FIRST_NOTE;
@@ -231,6 +234,7 @@ begin
                     when "01" => next_note_freq_counter_count_to <= E4;
                     when "10" => next_note_freq_counter_count_to <= A3;
                     when "11" => next_note_freq_counter_count_to <= E3;
+                    when others => next_note_freq_counter_count_to <= C4;
                 end case;
             elsif note_length_counter_count_hit = '1' then
                 next_state <= IDLE;
