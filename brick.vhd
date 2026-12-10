@@ -97,8 +97,8 @@ begin
                         hit_horizontal <= '1';
                     end if;
                 end if;
-            -- else
-            --     brick_gone <= '1';
+            else
+                brick_gone <= '1';
             end if;
         end if;
     end process;

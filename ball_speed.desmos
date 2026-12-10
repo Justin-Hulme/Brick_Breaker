@@ -3,17 +3,17 @@
   "randomSeed": "e3185fd7dae6a83e6641c3a01918d3db",
   "graph": {
     "viewport": {
-      "xmin": -6.864343987211064,
-      "ymin": -11.666007005662976,
-      "xmax": 7.036986341456234,
-      "ymax": 8.885765965955297
+      "xmin": -1.4497136622400584,
+      "ymin": -3.419522346643303,
+      "xmax": 4.871204390012599,
+      "ymax": 9.020582330662464
     },
     "degreeMode": true,
     "__v12ViewportLatexStash": {
-      "xmin": "-6.864343987211064",
-      "xmax": "7.036986341456234",
-      "ymin": "-11.666007005662976",
-      "ymax": "8.885765965955297"
+      "xmin": "-1.4497136622400584",
+      "xmax": "4.871204390012599",
+      "ymin": "-3.419522346643303",
+      "ymax": "9.020582330662464"
     }
   },
   "expressions": {
@@ -22,7 +22,7 @@
         "type": "expression",
         "id": "2",
         "color": "#2d70b3",
-        "latex": "p_{pf}=6"
+        "latex": "p_{pf}=4"
       },
       {
         "type": "expression",
@@ -75,7 +75,7 @@
         "type": "expression",
         "id": "12",
         "color": "#c74440",
-        "latex": "x_{2}=\\operatorname{round}\\left(x_{1}\\right)"
+        "latex": "x_{2}=\\operatorname{ceil}\\left(x_{1}\\right)"
       },
       {
         "type": "expression",
@@ -88,6 +88,12 @@
         "id": "14",
         "color": "#c74440",
         "latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),\\left(x_{2},y_{2}\\right)\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "15",
+        "color": "#c74440",
+        "latex": "\\operatorname{polygon}\\left(\\left(0,0\\right),\\left(1,4\\right)\\right)"
       }
     ]
   },
