@@ -84,7 +84,9 @@ architecture top of brick_breaker is
             hit_vertical : out std_logic;
             hit_horizontal : out std_logic;
             is_brick : out std_logic;
-            is_mortar : out std_logic
+            is_mortar : out std_logic;
+			bricks_hit : out natural range 0 to 4;
+            bricks_hit_trigger : out std_logic
         ) ;
     end component all_bricks ;
 
@@ -98,7 +100,7 @@ architecture top of brick_breaker is
             ball_pos_x : in unsigned(10 downto 0);
             ball_pos_y : in unsigned(10 downto 0);
             is_paddle : out std_logic;
-            paddle_hit_region : out std_logic_vector(4 downto 0)
+            paddle_hit_region : out std_logic_vector(5 downto 0)
         ) ;
     end component paddle ;
 
@@ -126,11 +128,13 @@ architecture top of brick_breaker is
             y_in : in unsigned(10 downto 0);
             hit_vertical : in std_logic;
             hit_horizontal : in std_logic;
-            paddle_hit_region : in std_logic_vector(4 downto 0);
+            paddle_hit_region : in std_logic_vector(5 downto 0);
             ball_pos_x : out unsigned(10 downto 0);
             ball_pos_y : out unsigned(10 downto 0);
             is_ball : out std_logic;
-            balls_remaining : out std_logic_vector(4 downto 0)
+            balls_remaining : out std_logic_vector(4 downto 0);
+            sound_selection : out unsigned(1 downto 0);
+            sound_trigger : out std_logic
         );
     end component ball ;
 
@@ -184,6 +188,16 @@ architecture top of brick_breaker is
         );
     end component nes_apu;
 
+    component sfx is
+        port (
+            clk_25 : in std_logic;
+            rst_l : in std_logic;
+            sound_selection : in unsigned(1 downto 0);
+            sound_trigger : in std_logic;
+            sfx_out : out signed(15 downto 0)
+        ) ;
+    end component sfx ;
+
     signal clk_25 : std_logic;
     signal locked : std_logic;
 
@@ -210,10 +224,10 @@ architecture top of brick_breaker is
 
     signal paddle_pos : unsigned(9 downto 0);
 
-    signal seg_val : unsigned(23 downto 0);
+    -- signal seg_val : unsigned(23 downto 0);
     -- signal accel_val : unsigned(15 downto 0);
 
-    signal paddle_hit_region : std_logic_vector(4 downto 0);
+    signal paddle_hit_region : std_logic_vector(5 downto 0);
     signal ball_pos_x : unsigned(10 downto 0);
     signal ball_pos_y : unsigned(10 downto 0);
     signal is_ball : std_logic;
@@ -229,13 +243,20 @@ architecture top of brick_breaker is
     signal apu_addr       : unsigned(4 downto 0);
     signal apu_data       : std_logic_vector(7 downto 0);
     signal apu_wr_en      : std_logic;
+
+    signal sound_selection : unsigned(1 downto 0);
+    signal sound_trigger : std_logic;
+    signal sfx_signal : signed(15 downto 0);
+
+    signal bricks_hit : natural range 0 to 4;
+    signal bricks_hit_trigger : std_logic;
 begin
     leds(4 downto 0) <= balls_remaining;
     leds(9 downto 5) <= (others => '0');
     -- paddle_pos <= switches;
 
-    seg_val(9 downto 0) <= paddle_pos;
-    seg_val(23 downto 10) <= (others => '0');
+    -- seg_val(9 downto 0) <= paddle_pos;
+    -- seg_val(23 downto 10) <= (others => '0');
 
     u_pll : pll
 		port map(
@@ -255,47 +276,45 @@ begin
             active_region => active_region,
             frame_done => frame_done
         );
-    
-    count_enable_vec(0) <= not ball_drop_l;
 
-    -- score_gen : for i in 2 to 5 generate
-    --     u_counter_inst : counter
-    --         generic map (
-    --             COUNT_TO => 10
-    --         )
-    --         port map (
-    --             clk => clk_25,
-    --             rst_l => locked,  
-    --             count_en => count_enable_vec(i - 2),		-- incoming to count module
-    --             count_hit => count_enable_vec(i - 1),		-- outgoing from count module
-    --             count => count_array(i-2)
-    --         );
-
-    --     u_inst : segment_decoder
-    --         port map (
-    --             num_in => count_array(i-2),
-    --             decimal_in => '0',
-    --             seg_out => hex(((8*i)+7) downto (8*i))
-    --         );
-    -- end generate score_gen;
-
-    -- zero_hex_gen : for i in 0 to 1 generate
-    --     u_inst : segment_decoder
-    --         port map (
-    --             num_in => 0,
-    --             decimal_in => '0',
-    --             seg_out => hex(((8*i)+7) downto (8*i))
-    --         );
-    -- end generate zero_hex_gen;
-
-    decoder_gen : for i in 0 to 5 generate
-        u_inst : entity work.segment_decoder
+    score_gen : for i in 2 to 5 generate
+        u_counter_inst : counter
+            generic map (
+                COUNT_TO => 10
+            )
             port map (
-                num_in => to_integer(seg_val((4*i)+3 downto 4*i)),
+                clk => clk_25,
+                rst_l => locked,  
+                count_en => count_enable_vec(i - 2),		-- incoming to count module
+                count_hit => count_enable_vec(i - 1),		-- outgoing from count module
+                count => count_array(i-2)
+            );
+
+        u_inst : segment_decoder
+            port map (
+                num_in => count_array(i-2),
                 decimal_in => '0',
                 seg_out => hex(((8*i)+7) downto (8*i))
             );
-    end generate;
+    end generate score_gen;
+
+    zero_hex_gen : for i in 0 to 1 generate
+        u_inst : segment_decoder
+            port map (
+                num_in => 0,
+                decimal_in => '0',
+                seg_out => hex(((8*i)+7) downto (8*i))
+            );
+    end generate zero_hex_gen;
+
+    -- decoder_gen : for i in 0 to 5 generate
+    --     u_inst : entity work.segment_decoder
+    --         port map (
+    --             num_in => to_integer(seg_val((4*i)+3 downto 4*i)),
+    --             decimal_in => '0',
+    --             seg_out => hex(((8*i)+7) downto (8*i))
+    --         );
+    -- end generate;
 
     u_paddle: paddle
         port map(
@@ -337,20 +356,31 @@ begin
             ball_pos_x => ball_pos_x,
             ball_pos_y => ball_pos_y,
             is_ball => is_ball,
-            balls_remaining => balls_remaining
+            balls_remaining => balls_remaining,
+            sound_selection => sound_selection,
+            sound_trigger => sound_trigger
         );
 
-    process (is_brick, is_mortar, is_paddle, active_region)
+    u_sfx: sfx
+        port map (
+            clk_25 => clk_25,
+            rst_l => locked,
+            sound_selection => sound_selection,
+            sound_trigger => sound_trigger,
+            sfx_out => sfx_signal
+        ) ;
+
+    process (is_brick, is_mortar, is_paddle, active_region, is_ball)
     begin
         if active_region = '1' then
-            if is_brick = '1' then
-                pixel_r_reg <= X"B";
-                pixel_g_reg <= X"5";
-                pixel_b_reg <= X"4";
-            elsif is_mortar = '1' then
+            if is_mortar = '1' then
                 pixel_r_reg <= X"F";
                 pixel_g_reg <= X"F";
                 pixel_b_reg <= X"F";
+            elsif is_brick = '1' then
+                pixel_r_reg <= X"8";
+                pixel_g_reg <= X"0";
+                pixel_b_reg <= X"0";
             elsif is_paddle = '1' then
                 pixel_r_reg <= X"B";
                 pixel_g_reg <= X"8";
@@ -395,8 +425,27 @@ begin
             hit_vertical => hit_vertical,
             hit_horizontal => hit_horizontal,
             is_brick => is_brick,
-            is_mortar => is_mortar 
+            is_mortar => is_mortar,
+            bricks_hit => bricks_hit,
+            bricks_hit_trigger => bricks_hit_trigger
         ) ;
+
+    process (clk)
+        variable brick_hit_count : natural range 0 to 4 := 0;
+    begin
+        if rising_edge(clk) then
+            count_enable_vec(0) <= '0';
+
+            if bricks_hit_trigger = '1' then
+                brick_hit_count := bricks_hit;
+            end if;
+            
+            if brick_hit_count > 0 then
+                brick_hit_count := brick_hit_count - 1;
+                count_enable_vec(0) <= '1';
+            end if;
+        end if;
+    end process;
 
     i2s_sample <= std_logic_vector(apu_sample);
 
@@ -441,9 +490,8 @@ begin
             triangle_sw    => switches(8),
             noise_sw       => switches(9),
             music_vol      => unsigned(switches(2 downto 0)),
-            -- TODO: wire sfx_vol (e.g., switches(5 downto 3)) and sfx_in when SFX are implemented
-            sfx_vol        => (others => '0'),
-            sfx_in         => (others => '0'),
+            sfx_vol        => unsigned(switches(5 downto 3)),
+            sfx_in         => sfx_signal,
             sample_out     => apu_sample
         );
 end architecture top ;

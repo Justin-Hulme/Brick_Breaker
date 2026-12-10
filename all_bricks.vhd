@@ -15,7 +15,9 @@ entity all_bricks is
         hit_vertical : out std_logic;
         hit_horizontal : out std_logic;
         is_brick : out std_logic;
-        is_mortar : out std_logic
+        is_mortar : out std_logic;
+		bricks_hit : out natural range 0 to 4;
+        bricks_hit_trigger : out std_logic
     ) ;
 end entity all_bricks ;
 
@@ -78,11 +80,38 @@ architecture gen of all_bricks is
 
     signal last_ball_pos_x : unsigned(10 downto 0);
     signal last_ball_pos_y : unsigned(10 downto 0);
+
+    signal hit_vertical_internal : std_logic;
+    signal hit_horizontal_internal : std_logic;
 begin
     is_brick <= '1' when is_brick_vec > 0 else '0';
     is_mortar <= '1' when is_mortar_vec > 0 else '0';
-    hit_vertical <= '1' when hit_vertical_vec > 0 else '0';
-    hit_horizontal <= '1' when hit_horizontal_vec > 0 else '0';
+    hit_vertical_internal <= '1' when hit_vertical_vec > 0 else '0';
+    hit_horizontal_internal <= '1' when hit_horizontal_vec > 0 else '0';
+    hit_vertical <= hit_vertical_internal;
+    hit_horizontal <= hit_horizontal_internal;
+
+    process(clk, reset_l)
+        variable num_bricks_hit : natural range 0 to 4 := 0;
+    begin
+        if reset_l = '0' then
+            bricks_hit <= 0;
+            bricks_hit_trigger <= '0';
+        elsif rising_edge(clk) then
+            bricks_hit_trigger <= '0';
+            -- TODO change it so that each brick just outputs a signal that represents if it is broken or not and then count the number of 0s
+            if (hit_vertical_internal = '1' or hit_horizontal_internal = '1') and frame_done = '1' then
+                for i in hit_vertical_vec'range loop
+                    if hit_vertical_vec(i) = '1' or hit_horizontal_vec(i) = '1' then
+                        num_bricks_hit := num_bricks_hit + 1;
+                    end if;
+                end loop;
+
+                bricks_hit <= num_bricks_hit;
+                bricks_hit_trigger <= '1';
+            end if;
+        end if;
+    end process;
 
     process(clk, reset_l)
     begin

@@ -280,7 +280,6 @@ set_global_assignment -name QIP_FILE pll.qip
 set_global_assignment -name VHDL_FILE counter.vhd
 set_global_assignment -name VHDL_FILE brick_breaker.vhd
 set_global_assignment -name VHDL_FILE pll.vhd
-set_global_assignment -name VHDL_FILE stopwatch.vhd
 set_global_assignment -name VHDL_FILE vga_timing.vhd
 set_global_assignment -name VHDL_FILE all_bricks.vhd
 set_global_assignment -name VHDL_FILE brick.vhd
@@ -290,6 +289,8 @@ set_global_assignment -name VHDL_FILE spi_master.vhd
 set_global_assignment -name VHDL_FILE spi_master_single_cs.vhd
 set_global_assignment -name VHDL_FILE segment_decoder.vhd
 set_global_assignment -name VHDL_FILE ball.vhd
+set_global_assignment -name VHDL_FILE sfx.vhd
+set_global_assignment -name VHDL_FILE dynamic_counter.vhd
 set_global_assignment -name SDC_FILE brick_breaker.sdc
 set_global_assignment -name SEARCH_PATH nes_apu
 set_global_assignment -name MIF_FILE nes_apu/Another_Winter_4chan.mif

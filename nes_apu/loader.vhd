@@ -48,7 +48,7 @@ begin
         );
 
     -- Sequential State Register
-    future_to_current: process(clk)
+    future_to_current: process(clk, rst_l)
     begin
         if rst_l = '0' then
             current_state         <= FETCH;

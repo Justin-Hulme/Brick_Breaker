@@ -1,0 +1,102 @@
+{
+  "version": 11,
+  "randomSeed": "f36e49a39314593cf80fd0e75a98aca4",
+  "graph": {
+    "viewport": {
+      "xmin": -10,
+      "ymin": -41.573033707865164,
+      "xmax": 10,
+      "ymax": 41.573033707865164
+    },
+    "__v12ViewportLatexStash": {
+      "xmin": "-10",
+      "xmax": "10",
+      "ymin": "-41.573033707865164",
+      "ymax": "41.573033707865164"
+    }
+  },
+  "expressions": {
+    "list": [
+      {
+        "type": "expression",
+        "id": "1",
+        "color": "#c74440",
+        "latex": "c_{lk}=50000000"
+      },
+      {
+        "type": "expression",
+        "id": "2",
+        "color": "#2d70b3",
+        "latex": "c_{25}=\\frac{c_{lk}}{25000000}\\cdot12587483"
+      },
+      {
+        "type": "expression",
+        "id": "3",
+        "color": "#388c46"
+      },
+      {
+        "type": "expression",
+        "id": "4",
+        "color": "#6042a6",
+        "latex": "C_{4}=\\operatorname{round}\\left(\\frac{c_{25}}{262}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "5",
+        "color": "#000000",
+        "latex": "G_{4}=\\operatorname{round}\\left(\\frac{c_{25}}{392}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "6",
+        "color": "#c74440",
+        "latex": "E_{4}=\\operatorname{round}\\left(\\frac{c_{25}}{330}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "7",
+        "color": "#2d70b3",
+        "latex": "A_{3}=\\operatorname{round}\\left(\\frac{c_{25}}{220}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "8",
+        "color": "#388c46",
+        "latex": "E_{3}=\\operatorname{round}\\left(\\frac{c_{25}}{165}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "9",
+        "color": "#6042a6",
+        "latex": "B_{2}=\\operatorname{round}\\left(\\frac{c_{25}}{123}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "10",
+        "color": "#000000",
+        "latex": "\\log_{2}\\left(B_{2}\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "11",
+        "color": "#c74440",
+        "latex": "f_{nl}=\\operatorname{round}\\left(c_{25}\\cdot0.33\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "12",
+        "color": "#2d70b3",
+        "latex": "s_{nl}=\\operatorname{round}\\left(c_{25}\\cdot0.66\\right)"
+      },
+      {
+        "type": "expression",
+        "id": "13",
+        "color": "#388c46",
+        "latex": "2^{15}"
+      }
+    ]
+  },
+  "includeFunctionParametersInRandomSeed": true,
+  "doNotMigrateMovablePointStyle": true,
+  "_calculatorType": "GraphingCalculator"
+}
