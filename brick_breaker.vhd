@@ -85,8 +85,10 @@ architecture top of brick_breaker is
             hit_horizontal : out std_logic;
             is_brick : out std_logic;
             is_mortar : out std_logic;
-			bricks_hit : out natural range 0 to 4;
-            bricks_hit_trigger : out std_logic
+            score_1 : out natural range 0 to 9;
+            score_10 : out natural range 0 to 9;
+            score_100 : out natural range 0 to 9;
+            score_1000 : out natural range 0 to 9
         ) ;
     end component all_bricks ;
 
@@ -248,8 +250,9 @@ architecture top of brick_breaker is
     signal sound_trigger : std_logic;
     signal sfx_signal : signed(15 downto 0);
 
-    signal bricks_hit : natural range 0 to 4;
-    signal bricks_hit_trigger : std_logic;
+    subtype SCORE_T is natural range 0 to 9;
+    type SCORE_ARRAY is array (0 to 3) of SCORE_T;
+    signal score : SCORE_ARRAY;
 begin
     leds(4 downto 0) <= balls_remaining;
     leds(9 downto 5) <= (others => '0');
@@ -278,21 +281,9 @@ begin
         );
 
     score_gen : for i in 2 to 5 generate
-        u_counter_inst : counter
-            generic map (
-                COUNT_TO => 10
-            )
-            port map (
-                clk => clk_25,
-                rst_l => locked,  
-                count_en => count_enable_vec(i - 2),		-- incoming to count module
-                count_hit => count_enable_vec(i - 1),		-- outgoing from count module
-                count => count_array(i-2)
-            );
-
         u_inst : segment_decoder
             port map (
-                num_in => count_array(i-2),
+                num_in => score(i-2),
                 decimal_in => '0',
                 seg_out => hex(((8*i)+7) downto (8*i))
             );
@@ -426,26 +417,11 @@ begin
             hit_horizontal => hit_horizontal,
             is_brick => is_brick,
             is_mortar => is_mortar,
-            bricks_hit => bricks_hit,
-            bricks_hit_trigger => bricks_hit_trigger
+            score_1 => score(0),
+            score_10 => score(1),
+            score_100 => score(2),
+            score_1000 => score(3)
         ) ;
-
-    process (clk)
-        variable brick_hit_count : natural range 0 to 4 := 0;
-    begin
-        if rising_edge(clk) then
-            count_enable_vec(0) <= '0';
-
-            if bricks_hit_trigger = '1' then
-                brick_hit_count := bricks_hit;
-            end if;
-            
-            if brick_hit_count > 0 then
-                brick_hit_count := brick_hit_count - 1;
-                count_enable_vec(0) <= '1';
-            end if;
-        end if;
-    end process;
 
     i2s_sample <= std_logic_vector(apu_sample);
 
