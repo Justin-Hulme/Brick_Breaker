@@ -22,7 +22,8 @@ entity brick is
         hit_vertical : out std_logic;
         hit_horizontal : out std_logic;
         is_brick : out std_logic;
-        is_mortar : out std_logic
+        is_mortar : out std_logic;
+        is_brick_gone : out std_logic
     ) ;
 end entity brick ;
 
@@ -35,6 +36,8 @@ architecture fsm of brick is
     constant hit_box_x_right : signed(11 downto 0) := x_pos + brick_width;
     constant hit_box_y_top : signed(11 downto 0) := y_pos - ball_diameter;
     constant hit_box_y_bottom : signed(11 downto 0) := y_pos + brick_height;
+
+    constant ROW_INDEX : unsigned(6 downto 0) := unsigned(y_pos(9 downto 3));
     
     signal brick_gone : std_logic := '0';
 
@@ -44,29 +47,34 @@ architecture fsm of brick is
     signal signed_last_ball_pos_y : signed(11 downto 0);
 
     signal is_brick_internal : std_logic;
+
+    signal fall_steps : unsigned(6 downto 0) := (others => '0');
+    signal y_row_shifted : unsigned(7 downto 0);
 begin
 
     is_brick_internal <= is_brick;
+    is_brick_gone <= brick_gone;
 
     signed_ball_pos_x <= signed('0' & ball_pos_x);
     signed_ball_pos_y <= signed('0' & ball_pos_y);
     signed_last_ball_pos_x <= signed('0' & last_ball_pos_x);
     signed_last_ball_pos_y <= signed('0' & last_ball_pos_y);
 
+    y_row_shifted <= unsigned(y_in(9 downto 2)) - ('0' & fall_steps);
+
     is_brick <= '1' when (
-        (active_region = '1') and 
+        -- (active_region = '1') and 
         (x_in >= x_pos) and 
         (x_in <= x_pos + brick_width) and
-        (y_in >= y_pos) and
-        (y_in <= y_pos + brick_height)
-        and brick_gone = '0' and blank_brick = '0'
+        (y_row_shifted(7 downto 1) = ROW_INDEX) and
+        blank_brick = '0'
     ) else '0';
 
     is_mortar <= '1' when (
         is_brick_internal = '1' and 
-        (y_in < 239) and ( -- to prevent drawing mortar on the bottom row
+        ( -- to prevent drawing mortar on the bottom row
             (x_in = x_pos + brick_width) or -- you still need to make sure that it is within the bounds of the brick
-            (y_in = y_pos + brick_height)
+            ((y_row_shifted(0) = '1') and (y_in(1 downto 0) = "11"))
         )
     ) else '0';
 
@@ -76,10 +84,15 @@ begin
             brick_gone <= '0';
             hit_vertical <= '0';
             hit_horizontal <= '0';
+            fall_steps <= (others => '0');
         elsif rising_edge(clk) then
             if frame_done = '1' then
                 hit_vertical <= '0';
                 hit_horizontal <= '0';
+
+                if brick_gone = '1' and fall_steps < to_unsigned((60 - to_integer(ROW_INDEX))*2, 7) then
+                    fall_steps <= fall_steps + 1;
+                end if;
             end if;
 
             if brick_gone = '0' and blank_brick = '0' then

@@ -36,8 +36,8 @@ architecture arch of sfx is
     constant E3 : natural := 152576/2;
     constant B2 : natural := 204675/2;
 
-    constant FIRST_NOTE_LENGTH : natural := 8307739/2;
-    constant SECOND_NOTE_LENGTH : natural := 16615478/2;
+    constant FIRST_NOTE_LENGTH : natural := 8307739/4;
+    constant SECOND_NOTE_LENGTH : natural := 16615478/4;
 
     type state_t is (IDLE, FIRST_NOTE, SECOND_NOTE);
     signal current_state, next_state : state_t;
@@ -76,7 +76,7 @@ begin
         if rising_edge(clk_25) then
             if note_freq_counter_count_hit = '1' then
                 if sfx_internal = 0 then
-                    sfx_internal <= to_signed(32000, 16);
+                    sfx_internal <= to_signed(16000, 16);
                 else
                     sfx_internal <= -sfx_internal;
                 end if;

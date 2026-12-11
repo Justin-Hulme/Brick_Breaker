@@ -16,8 +16,10 @@ entity all_bricks is
         hit_horizontal : out std_logic;
         is_brick : out std_logic;
         is_mortar : out std_logic;
-		bricks_hit : out natural range 0 to 4;
-        bricks_hit_trigger : out std_logic
+		score_1 : out natural range 0 to 9;
+        score_10 : out natural range 0 to 9;
+        score_100 : out natural range 0 to 9;
+        score_1000 : out natural range 0 to 9
     ) ;
 end entity all_bricks ;
 
@@ -42,7 +44,8 @@ architecture gen of all_bricks is
             hit_vertical : out std_logic;
             hit_horizontal : out std_logic;
             is_brick : out std_logic;
-            is_mortar : out std_logic
+            is_mortar : out std_logic;
+            is_brick_gone : out std_logic
         ) ;
     end component brick ;
 
@@ -77,6 +80,7 @@ architecture gen of all_bricks is
     signal is_mortar_vec : unsigned(1229 downto 0);
     signal hit_vertical_vec : unsigned(1229 downto 0);
     signal hit_horizontal_vec : unsigned(1229 downto 0);
+    signal is_gone_vec : unsigned(1229 downto 0);
 
     signal last_ball_pos_x : unsigned(10 downto 0);
     signal last_ball_pos_y : unsigned(10 downto 0);
@@ -92,23 +96,43 @@ begin
     hit_horizontal <= hit_horizontal_internal;
 
     process(clk, reset_l)
-        variable num_bricks_hit : natural range 0 to 4 := 0;
+        variable score_1_var : natural range 0 to 10;
+        variable score_10_var : natural range 0 to 10;
+        variable score_100_var : natural range 0 to 10;
+        variable score_1000_var : natural range 0 to 10;
     begin
         if reset_l = '0' then
-            bricks_hit <= 0;
-            bricks_hit_trigger <= '0';
+            score_1_var := 0;
+            score_10_var := 0;
+            score_100_var := 0;
+            score_1000_var := 0;
         elsif rising_edge(clk) then
-            bricks_hit_trigger <= '0';
-            -- TODO change it so that each brick just outputs a signal that represents if it is broken or not and then count the number of 0s
-            if (hit_vertical_internal = '1' or hit_horizontal_internal = '1') and frame_done = '1' then
-                for i in hit_vertical_vec'range loop
-                    if hit_vertical_vec(i) = '1' or hit_horizontal_vec(i) = '1' then
-                        num_bricks_hit := num_bricks_hit + 1;
+            if frame_done = '1' then
+                for i in is_gone_vec'range loop
+                    if is_gone_vec(i) = '1' then
+                        score_1_var := score_1_var + 1;
+
+                        if score_1_var = 10 then
+                            score_1_var := 0;
+                            score_10_var := score_10_var + 1;
+                        end if;
+
+                        if score_10_var = 10 then
+                            score_10_var := 0;
+                            score_100_var := score_100_var + 1;
+                        end if;
+
+                        if score_100_var = 10 then
+                            score_100_var := 0;
+                            score_1000_var := score_100_var + 1;
+                        end if;
                     end if;
                 end loop;
 
-                bricks_hit <= num_bricks_hit;
-                bricks_hit_trigger <= '1';
+                score_1 <= score_1_var;
+                score_10 <= score_10_var;
+                score_100 <= score_100_var;
+                score_1000 <= score_1000_var;
             end if;
         end if;
     end process;
@@ -148,7 +172,8 @@ begin
                     hit_vertical => hit_vertical_vec(row*41 + col),
                     hit_horizontal => hit_horizontal_vec(row*41 + col),
                     is_brick => is_brick_vec(row*41 + col),
-                    is_mortar => is_mortar_vec(row*41 + col)
+                    is_mortar => is_mortar_vec(row*41 + col),
+                    is_brick_gone => is_gone_vec(row*41 + col)
                 );
         end generate brick_col_gen;
     end generate brick_row_gen;
