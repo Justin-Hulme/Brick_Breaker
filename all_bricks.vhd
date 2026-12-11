@@ -96,46 +96,64 @@ begin
     hit_horizontal <= hit_horizontal_internal;
 
     process(clk, reset_l)
-        variable score_1_var : natural range 0 to 10;
-        variable score_10_var : natural range 0 to 10;
-        variable score_100_var : natural range 0 to 10;
-        variable score_1000_var : natural range 0 to 10;
-    begin
-        if reset_l = '0' then
-            score_1_var := 0;
-            score_10_var := 0;
-            score_100_var := 0;
-            score_1000_var := 0;
-        elsif rising_edge(clk) then
-            if frame_done = '1' then
-                for i in is_gone_vec'range loop
-                    if is_gone_vec(i) = '1' then
-                        score_1_var := score_1_var + 1;
+     variable score_1_var    : natural range 0 to 9;
+     variable score_10_var   : natural range 0 to 9;
+     variable score_100_var  : natural range 0 to 9;
+     variable score_1000_var : natural range 0 to 9;
+     variable scan_idx       : natural range 0 to 1229;
+     variable scanning       : std_logic;
+ begin
+     if reset_l = '0' then
+         score_1_var    := 0;
+         score_10_var   := 0;
+         score_100_var  := 0;
+         score_1000_var := 0;
+         scan_idx       := 0;
+         scanning       := '0';
+         score_1        <= 0;
+         score_10       <= 0;
+         score_100      <= 0;
+         score_1000     <= 0;
+     elsif rising_edge(clk) then
+         if frame_done = '1' then
+             score_1_var    := 0;
+             score_10_var   := 0;
+             score_100_var  := 0;
+             score_1000_var := 0;
+             scan_idx       := 0;
+             scanning       := '1';
+         elsif scanning = '1' then
+             if is_gone_vec(scan_idx) = '1' then
+                 if score_1_var = 9 then
+                     score_1_var := 0;
+                     if score_10_var = 9 then
+                         score_10_var := 0;
+                         if score_100_var = 9 then
+                             score_100_var  := 0;
+                             score_1000_var := score_1000_var + 1;
+                         else
+                             score_100_var := score_100_var + 1;
+                         end if;
+                     else
+                         score_10_var := score_10_var + 1;
+                     end if;
+                 else
+                     score_1_var := score_1_var + 1;
+                 end if;
+             end if;
 
-                        if score_1_var = 10 then
-                            score_1_var := 0;
-                            score_10_var := score_10_var + 1;
-                        end if;
-
-                        if score_10_var = 10 then
-                            score_10_var := 0;
-                            score_100_var := score_100_var + 1;
-                        end if;
-
-                        if score_100_var = 10 then
-                            score_100_var := 0;
-                            score_1000_var := score_100_var + 1;
-                        end if;
-                    end if;
-                end loop;
-
-                score_1 <= score_1_var;
-                score_10 <= score_10_var;
-                score_100 <= score_100_var;
-                score_1000 <= score_1000_var;
-            end if;
-        end if;
-    end process;
+             if scan_idx = 1229 then
+                 score_1    <= score_1_var;
+                 score_10   <= score_10_var;
+                 score_100  <= score_100_var;
+                 score_1000 <= score_1000_var;
+                 scanning   := '0';
+             else
+                 scan_idx := scan_idx + 1;
+             end if;
+         end if;
+     end if;
+ end process;
 
     process(clk, reset_l)
     begin

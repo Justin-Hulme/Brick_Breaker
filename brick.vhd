@@ -53,7 +53,7 @@ architecture fsm of brick is
 begin
 
     is_brick_internal <= is_brick;
-    is_brick_gone <= brick_gone;
+    is_brick_gone <= brick_gone and not blank_brick;
 
     signed_ball_pos_x <= signed('0' & ball_pos_x);
     signed_ball_pos_y <= signed('0' & ball_pos_y);

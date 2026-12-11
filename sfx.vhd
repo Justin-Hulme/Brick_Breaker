@@ -76,7 +76,7 @@ begin
         if rising_edge(clk_25) then
             if note_freq_counter_count_hit = '1' then
                 if sfx_internal = 0 then
-                    sfx_internal <= to_signed(16000, 16);
+                    sfx_internal <= to_signed(10000, 16);
                 else
                     sfx_internal <= -sfx_internal;
                 end if;

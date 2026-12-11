@@ -53,6 +53,8 @@ set_false_path -from [get_ports {rst_l ball_drop_l switches[*]}]
 set_false_path -to [get_ports {hex[*] leds[*]}]
 set_false_path -to [get_ports {VGA_R[*] VGA_G[*] VGA_B[*] VGA_HS VGA_VS}]
 set_false_path -to [get_ports {bck lck dout}]
+set_false_path -from [get_ports {GSENSOR_SDO}]
+set_false_path -to [get_ports {GSENSOR_CS_N GSENSOR_SCLK GSENSOR_SDI}]
 
 
 
